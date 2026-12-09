@@ -4,6 +4,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
+from sqlalchemy.sql import Select
 
 from app.domain.scoring import score_answers
 from app.errors import ServiceError
@@ -100,7 +101,7 @@ def _ensure_employee(user: User) -> None:
         raise ServiceError(403, "You do not have access to this resource.")
 
 
-def _owned_checkin(user: User, checkin_id: UUID):
+def _owned_checkin(user: User, checkin_id: UUID) -> Select[tuple[CheckIn]]:
     # Ownership is part of the lookup, so another employee's id looks missing.
     return select(CheckIn).where(CheckIn.id == checkin_id, CheckIn.employee_id == user.id)
 
