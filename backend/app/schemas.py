@@ -3,6 +3,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app.domain.summary import AverageStatus
+
 
 class LoginIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -44,3 +46,21 @@ class CheckInOut(BaseModel):
     score: str | None
     submitted_at: datetime | None
     updated_at: datetime
+
+
+class TeamOut(BaseModel):
+    id: UUID
+    name: str
+
+
+class SummaryOut(BaseModel):
+    reporting_month: str
+    reporting_month_label: str
+    organization_name: str
+    team_name: str | None
+    teams: list[TeamOut]
+    eligible_count: int
+    respondent_count: int
+    participation_percent: str | None
+    average_score: str | None
+    average_status: AverageStatus

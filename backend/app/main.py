@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.database import get_db
 from app.errors import ServiceError
-from app.routers import auth, checkins
+from app.routers import auth, checkins, hr
 
 settings = get_settings()
 app = FastAPI(title="Wellbeing Portal API")
@@ -20,6 +20,7 @@ app.add_middleware(
 )
 app.include_router(auth.router, prefix="/api")
 app.include_router(checkins.router, prefix="/api")
+app.include_router(hr.router, prefix="/api")
 
 
 @app.exception_handler(ServiceError)
