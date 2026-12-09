@@ -31,7 +31,8 @@ def login(payload: LoginIn, response: Response, session: Session = Depends(get_d
         .where(User.email == email)
         .options(selectinload(User.organization), selectinload(User.team))
     )
-    password_ok = verify_password(payload.password, user.password_hash if user is not None else None)
+    password_hash = user.password_hash if user is not None else None
+    password_ok = verify_password(payload.password, password_hash)
     if user is None or not password_ok:
         raise HTTPException(status_code=401, detail="Invalid email or password.")
 

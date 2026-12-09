@@ -31,12 +31,12 @@ class Base(DeclarativeBase):
     pass
 
 
-class UserRole(str, enum.Enum):
+class UserRole(enum.StrEnum):
     employee = "employee"
     hr = "hr"
 
 
-class CheckInStatus(str, enum.Enum):
+class CheckInStatus(enum.StrEnum):
     draft = "draft"
     submitted = "submitted"
 

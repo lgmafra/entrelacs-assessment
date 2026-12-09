@@ -1,12 +1,12 @@
 from dataclasses import dataclass
 from decimal import Decimal
-from enum import Enum
+from enum import StrEnum
 
 from app.domain.period import MINIMUM_RESPONDENTS
 from app.domain.scoring import round_tenth
 
 
-class AverageStatus(str, Enum):
+class AverageStatus(StrEnum):
     available = "available"
     insufficient_responses = "insufficient_responses"
     no_eligible_employees = "no_eligible_employees"

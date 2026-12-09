@@ -26,7 +26,11 @@ def verify_password(password: str, password_hash: str | None) -> bool:
 def create_access_token(user_id: UUID) -> str:
     settings = get_settings()
     expires_at = datetime.now(UTC) + timedelta(seconds=settings.jwt_ttl_seconds)
-    return jwt.encode({"sub": str(user_id), "exp": expires_at}, settings.jwt_secret, algorithm="HS256")
+    return jwt.encode(
+        {"sub": str(user_id), "exp": expires_at},
+        settings.jwt_secret,
+        algorithm="HS256",
+    )
 
 
 def read_user_id(token: str) -> UUID | None:

@@ -2,6 +2,7 @@ from decimal import Decimal
 from uuid import UUID
 
 from sqlalchemy import func, select
+from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.orm import Session
 
 from app.domain.period import reporting_month_key, reporting_month_label, reporting_window
@@ -43,7 +44,7 @@ def report_summary(session: Session, user: User, team_id: UUID | None) -> Summar
             CheckIn.submitted_at < end,
             CheckIn.employee_id.in_(select(User.id).where(*_eligible_employees(user, team_id))),
         )
-        .distinct(CheckIn.employee_id)
+        .ext(distinct_on(CheckIn.employee_id))
         .order_by(CheckIn.employee_id, CheckIn.submitted_at.desc(), CheckIn.id.desc())
     ).subquery()
     scores = [Decimal(row.score) for row in session.execute(select(latest.c.score))]

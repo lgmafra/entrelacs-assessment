@@ -38,3 +38,11 @@ src = ["app", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# FastAPI declares dependencies in argument defaults.
+"app/deps.py" = ["B008"]
+"app/main.py" = ["B008"]
+"app/routers/*.py" = ["B008"]
+# The test database URL has to be set before the app imports its engine.
+"tests/conftest.py" = ["E402"]
